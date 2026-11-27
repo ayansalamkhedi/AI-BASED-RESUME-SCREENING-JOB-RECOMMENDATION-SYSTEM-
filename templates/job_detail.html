@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1d"><title>{{ job.title }} | AI Career Match</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="detail-shell">
+    <header class="topbar"><a class="brand" href="/" aria-label="AI Career Match home"><span class="brand-mark">A<span>•</span></span><span>CAREER<span class="brand-muted">MATCH</span></span></a><div class="team-credit">BUILT BY <strong>AYAN SHEIKH</strong><i>&</i><strong>ANKIT SINGH</strong></div></header>
+    <article class="detail-card">
+      <a class="detail-back" href="/?_anchor=live-jobs">← Back to recommendations</a>
+      <div class="eyebrow"><span class="eyebrow-line"></span> LIVE JOB DETAILS</div>
+      <h1>{{ job.title }}</h1><p class="detail-company">{{ job.company }}</p>
+      <div class="detail-meta"><span>⌖ {{ job.location }}</span><span>{{ job.type or 'Type not specified' }}</span><span>{{ job.salary if job.salary and job.salary != 'Not disclosed' else 'Salary not disclosed' }}</span><span>Source: {{ job.source }}</span></div>
+      <section class="detail-section"><h2>Job description</h2><p class="detail-description">{{ job.snippet|striptags if job.snippet else 'The original listing does not provide a description snippet.' }}</p></section>
+      <section class="detail-section"><h2>Listing information</h2><p class="detail-description">Last updated: {{ job.updated or 'Date not provided' }}<br>Preferred search location: {{ location }}<br>Experience preference: {{ experience }}</p></section>
+      <a class="detail-apply" href="{{ job.link }}" target="_blank" rel="noopener noreferrer">Apply on original website ↗</a>
+      <p class="detail-note">Job details are supplied by the listing source. Verify vacancy status, eligibility and application details on the original website before applying.</p>
+    </article>
+    <footer><span>AI CAREER MATCH</span><span>Designed & developed by <strong>Ayan Sheikh</strong> and <strong>Ankit Singh</strong></span><span>Find your fit. Build your future.</span></footer>
+  </main>
+</body>
+</html>

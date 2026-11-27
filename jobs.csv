@@ -1,0 +1,11 @@
+title,description,skills
+Python Developer,"Build and maintain Python applications, APIs, automated tests, and backend services.",Python Flask Django FastAPI SQL Git REST API OOP
+Java Developer,"Develop Java services using object-oriented programming, data structures, REST APIs, and databases.",Java Spring Boot SQL OOP Data Structures REST API Git
+Frontend Developer,"Build responsive web interfaces and accessible user experiences with modern JavaScript frameworks.",HTML CSS JavaScript React TypeScript Git REST API
+Full Stack Developer,"Develop end-to-end web applications across frontend, backend, APIs, and relational databases.",HTML CSS JavaScript React Python Flask SQL Git REST API
+Data Analyst,"Clean and analyse datasets, create reports and dashboards, and communicate insights to stakeholders.",SQL Python Excel Pandas NumPy Data Analysis Power BI Tableau Statistics
+Machine Learning Engineer,"Prepare datasets, train and evaluate machine learning models, and deploy inference services.",Python Machine Learning Scikit-learn Pandas NumPy Statistics SQL Deep Learning
+NLP Engineer,"Build text-processing pipelines, information extraction systems, and natural language processing applications.",Python NLP Natural Language Processing Transformers Machine Learning Scikit-learn
+DevOps Engineer,"Automate software delivery and manage cloud infrastructure, containers, monitoring, and deployment pipelines.",Linux Docker Kubernetes AWS Azure Git Python Networking
+QA Automation Engineer,"Design test plans and automated test suites to improve product reliability and release quality.",Python Java Selenium Testing Git SQL Agile
+Database Developer,"Design schemas, write efficient SQL queries, maintain data integrity, and tune database performance.",SQL MySQL PostgreSQL Database Python Data Analysis

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1d">
+  <title>Ayan Sheikh | AI Career Match</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Ayan Sheikh home"><span class="brand-mark">A<span>•</span></span><span>CAREER<span class="brand-muted">MATCH</span></span></a>
+      <div class="team-credit"><span class="status-dot"></span> BUILT BY <strong>AYAN SHEIKH</strong><i>&</i><strong>ANKIT SINGH</strong></div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> AI-POWERED CAREER DISCOVERY</div>
+        <h1>Find the role<br>that <span>fits your future.</span></h1>
+        <p>Upload your resume. Discover roles that match your skills. Explore job openings from leading career platforms — all in one place.</p>
+        <div class="hero-pills"><span>✦ Resume intelligence</span><span>✦ Skill matching</span><span>✦ Job discovery</span></div>
+      </div>
+      <div class="hero-orb-wrap" aria-hidden="true">
+        <div class="orb-ring ring-a"></div><div class="orb-ring ring-b"></div>
+        <div class="hero-orb"><div class="orb-core">AI</div><span class="orb-label label-top">SKILLS</span><span class="orb-label label-bottom">OPPORTUNITY</span></div>
+        <div class="float-chip chip-one">✦ Smart Match</div><div class="float-chip chip-two">↗ Career Growth</div>
+      </div>
+    </section>
+
+    {% if error %}<div class="error-message" role="alert">{{ error }}</div>{% endif %}
+
+    <section class="workspace">
+      <div class="section-heading"><div><span class="step-tag">01 / YOUR PROFILE</span><h2>Let’s find your next opportunity</h2><p>Share your resume and preferences to get personalised job recommendations.</p></div><div class="secure-tag">▣ &nbsp; PRIVATE & SECURE</div></div>
+      <form action="/match" method="post" enctype="multipart/form-data" class="search-form">
+        <div class="upload-zone">
+          <div class="upload-icon">↑</div>
+          <div class="upload-copy"><strong>Upload your resume</strong><span>PDF or DOCX · Maximum 5 MB</span></div>
+          <label class="file-button" for="resume">Choose file</label>
+          <input type="file" id="resume" name="resume" accept=".pdf,.docx" required>
+          <span class="file-name" id="file-name">No file selected</span>
+        </div>
+
+        <div class="preferences-grid">
+          <div class="field-block location-block">
+            <label for="location">Preferred job location</label>
+            <div class="input-wrap"><span class="input-symbol">⌖</span><input type="text" id="location" name="location" list="city-suggestions" value="{{ location or '' }}" placeholder="Type a city, e.g. Ind..." autocomplete="off" required></div>
+            <datalist id="city-suggestions">
+              <option value="Indore, Madhya Pradesh"><option value="Bhopal, Madhya Pradesh"><option value="Jabalpur, Madhya Pradesh"><option value="Dewas, Madhya Pradesh"><option value="Pune, Maharashtra"><option value="Mumbai, Maharashtra"><option value="Bengaluru, Karnataka"><option value="Hyderabad, Telangana"><option value="Chennai, Tamil Nadu"><option value="Delhi, India"><option value="Noida, Uttar Pradesh"><option value="Gurugram, Haryana"><option value="Ahmedabad, Gujarat"><option value="Jaipur, Rajasthan"><option value="Kolkata, West Bengal"><option value="Remote / Work from home">
+            </datalist>
+            <small>Start typing 2–3 letters to see city suggestions.</small>
+          </div>
+          <div class="field-block experience-block">
+            <label>How much experience are you targeting?</label>
+            <div class="experience-options">
+              {% for value, label in [('Fresher','Fresher'),('1','1 year'),('2','2 years'),('3','3 years'),('4','4 years'),('5+','5+ years')] %}
+              <label class="experience-option"><input type="radio" name="experience" value="{{ value }}" {% if (experience or 'Fresher') == value %}checked{% endif %}><span>{{ label }}</span></label>
+              {% endfor %}
+            </div>
+            <small>Select the experience level of jobs you want to find.</small>
+          </div>
+        </div>
+        <button class="primary-button" type="submit"><span>Analyse resume & find jobs</span><b>→</b></button>
+        <p class="privacy-note">Your resume is processed locally in this demo and is not saved by the application.</p>
+      </form>
+    </section>
+
+    {% if score is defined and score is not none %}
+    <section class="analysis-panel" id="results">
+      <div class="section-heading"><div><span class="step-tag">02 / RESUME INSIGHTS</span><h2>Your career snapshot</h2><p>Analysis for {{ filename }} · {{ location }} · {{ experience }}{% if experience == '1' %} year{% elif experience not in ['Fresher','1'] %} years{% endif %} experience</p></div><div class="match-orb"><strong>{{ score }}<small>%</small></strong><span>TOP ROLE MATCH</span></div></div>
+      <div class="insight-grid">
+        <div class="insight-card"><span class="insight-label">MATCHED SKILLS</span><div class="skill-cloud">{% for skill in matched_skills %}<span class="skill good">✓ {{ skill }}</span>{% else %}<span class="muted">No matching skills detected yet.</span>{% endfor %}</div></div>
+        <div class="insight-card"><span class="insight-label">SKILLS TO BUILD</span><div class="skill-cloud">{% for skill in missing_skills %}<span class="skill missing">＋ {{ skill }}</span>{% else %}<span class="muted">No major gaps for the top role.</span>{% endfor %}</div></div>
+      </div>
+      <p class="score-disclaimer">Match score is an estimate based on detected skill coverage and text similarity for the top recommended role. It is not a hiring decision.</p>
+      <div class="report-actions"><a class="primary-button report-button" href="{{ url_for('download_report') }}"><span>Download PDF Analysis Report</span><b>↓</b></a></div>
+    </section>
+    {% endif %}
+
+    {% if recommended_jobs %}
+    <section class="jobs-section" id="jobs">
+      <div class="section-heading jobs-heading"><div><span class="step-tag">03 / CURATED FOR YOU</span><h2>Roles worth exploring<span class="title-spark"> ✦</span></h2><p>Ranked by how closely your resume matches each role. Choose a portal to explore current openings.</p></div><span class="result-count">{{ recommended_jobs|length }} ROLE MATCHES</span></div>
+      <div class="jobs-grid">
+        {% for job in recommended_jobs %}
+        <article class="job-card {% if loop.first %}featured-job{% endif %}" style="--card-index: {{ loop.index0 }}">
+          <div class="job-card-top"><span class="job-icon">{% if 'Data' in job.title %}◫{% elif 'Frontend' in job.title %}▧{% elif 'DevOps' in job.title %}⌘{% elif 'Java' in job.title %}♨{% elif 'Machine' in job.title or 'NLP' in job.title %}✧{% else %}⌘{% endif %}</span><span class="job-rank">{% if loop.first %}BEST FIT{% else %}MATCH {{ '%02d'|format(loop.index) }}{% endif %}</span></div>
+          <h3>{{ job.title }}</h3><p class="job-description">{{ job.description }}</p>
+          <div class="job-match-line"><span>Resume match</span><strong>{{ job.score }}%</strong></div><div class="match-track"><span style="width: {{ job.score }}%"></span></div>
+          {% if job.matched_skills %}<div class="card-skills">{% for skill in job.matched_skills[:5] %}<span>{{ skill }}</span>{% endfor %}</div>{% endif %}
+          <div class="job-location">⌖ {{ location }} <span>·</span> {{ experience }}{% if experience == '1' %} year{% elif experience not in ['Fresher','1'] %} years{% endif %}</div>
+          <div class="portal-actions"><a href="{{ job.apply_links.linkedin }}" target="_blank" rel="noopener noreferrer" class="portal-link linkedin">LinkedIn <span>↗</span></a><a href="{{ job.apply_links.naukri }}" target="_blank" rel="noopener noreferrer" class="portal-link naukri">Naukri <span>↗</span></a><a href="{{ job.apply_links.indeed }}" target="_blank" rel="noopener noreferrer" class="portal-link indeed">Indeed <span>↗</span></a><a href="{{ job.apply_links.foundit }}" target="_blank" rel="noopener noreferrer" class="portal-link foundit">Foundit <span>↗</span></a></div>
+        </article>
+        {% endfor %}
+      </div>
+      <p class="portal-disclaimer">Apply buttons open external job-search results using your selected role, city and experience. Vacancies and eligibility are confirmed by each job portal.</p>
+    </section>
+    {% endif %}
+
+    {% if score is defined and score is not none %}
+    <section class="jobs-section live-jobs-section" id="live-jobs">
+      <div class="section-heading jobs-heading"><div><span class="step-tag">04 / LIVE OPPORTUNITIES</span><h2>Latest live jobs <span class="title-spark">✦</span></h2><p>Vacancies retrieved from Jooble India for your recommended roles and selected location.</p></div><span class="result-count">{{ live_jobs|length if live_jobs else 0 }} LIVE JOBS</span></div>
+      {% if live_jobs_message %}<p class="portal-disclaimer">{{ live_jobs_message }}</p>{% endif %}
+      {% if live_jobs %}
+      <div class="jobs-grid live-jobs-grid">
+        {% for job in live_jobs %}
+        <article class="job-card live-job-card" style="--card-index: {{ loop.index0 }}">
+          <div class="job-card-top"><span class="job-icon">↗</span><span class="job-rank">LATEST LISTING</span></div>
+          <h3>{{ job.title }}</h3>
+          <p class="job-description">{{ job.company }} · {{ job.location }}</p>
+          <div class="job-location">{{ job.type }}{% if job.salary and job.salary != 'Not disclosed' %} · {{ job.salary }}{% endif %}</div>
+          {% if job.snippet %}<p class="job-description">{{ job.snippet|striptags|truncate(190, True, '…') }}</p>{% endif %}
+          <div class="job-location">Updated: {{ job.updated or 'Date not provided' }} · Source: {{ job.source }}</div>
+          <div class="portal-actions live-job-actions"><a href="{{ url_for('job_details', job_index=loop.index0) }}" class="portal-link job-details-link">View Details</a><a href="{{ job.link }}" target="_blank" rel="noopener noreferrer" class="portal-link linkedin">Apply Now ↗</a></div>
+        </article>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <p class="portal-disclaimer">Live listings and dates are supplied by Jooble. Always verify vacancy status, eligibility and application details on the original listing before applying.</p>
+    </section>
+    {% endif %}
+
+    <footer><span>AI CAREER MATCH</span><span>Designed & developed by <strong>Ayan Sheikh</strong> and <strong>Ankit Singh</strong></span><span>Find your fit. Build your future.</span></footer>
+  </main>
+  <script>
+    const resumeInput = document.getElementById('resume');
+    const fileName = document.getElementById('file-name');
+    if (resumeInput && fileName) resumeInput.addEventListener('change', () => { fileName.textContent = resumeInput.files.length ? resumeInput.files[0].name : 'No file selected'; });
+    const locationInput = document.getElementById('location');
+    if (locationInput) locationInput.addEventListener('input', () => locationInput.setCustomValidity(''));
+    const form = document.querySelector('.search-form');
+    if (form) form.addEventListener('submit', () => { const button = form.querySelector('.primary-button'); button.classList.add('loading'); button.querySelector('span').textContent = 'Analysing your resume...'; });
+    if (document.getElementById('results')) document.getElementById('results').scrollIntoView({behavior: 'smooth', block: 'start'});
+  </script>
+</body>
+</html>
